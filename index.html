@@ -8,7 +8,7 @@
       name="description"
       content="Browse, preview and download the ForestNavigator Deliverable D3.5 result tables and the 144 calibrated G4M growth parameter sets (288 CSV files) on the mitigation potential of European forests."
     />
-    <title>ForestNavigator · D3.5 File Catalogue</title>
+    <title>ForestNavigator · D3.5 Data explorer</title>
     <link rel="icon" type="image/svg+xml" href="forestnavigator-logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,138 +33,30 @@
           height="350"
       /></a>
       <div class="side-rule"></div>
-      <nav aria-label="Thematic catalogue" id="theme-nav">
-        <div class="nav-group">
-          <p class="eyebrow">Result tables</p>
-          <button
-            class="category active"
-            data-collection="tables"
-            data-theme="all"
-            aria-pressed="true"
-          >
-            <span><span class="nav-icon">▦</span>All result tables</span
-            ><span>12</span>
-          </button>
-          <button
-            class="category"
-            data-collection="tables"
-            data-theme="performance"
-            aria-pressed="false"
-          >
-            <span
-              ><span class="nav-icon">◎</span>G4M Performance &amp;
-              Baseline</span
-            ><span>02</span>
-          </button>
-          <button
-            class="category"
-            data-collection="tables"
-            data-theme="route1"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">♧</span>Route 1 · Stand Scaling</span
-            ><span>04</span>
-          </button>
-          <button
-            class="category"
-            data-collection="tables"
-            data-theme="route2"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">⇄</span>Route 2 · G4M &amp; Synthesis</span
-            ><span>02</span>
-          </button>
-          <button
-            class="category"
-            data-collection="tables"
-            data-theme="calibration"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">◇</span>Calibration Diagnostics</span
-            ><span>04</span>
-          </button>
-        </div>
-        <div class="nav-group">
-          <p class="eyebrow">G4M parameter sets</p>
-          <button
-            class="category"
-            data-collection="params"
-            data-group="all"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">▤</span>All parameter sets</span
-            ><span>144</span>
-          </button>
-          <button
-            class="category"
-            data-collection="params"
-            data-group="Conifer"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">▲</span>Conifer species</span
-            ><span>72</span>
-          </button>
-          <button
-            class="category"
-            data-collection="params"
-            data-group="Broadleaf"
-            aria-pressed="false"
-          >
-            <span><span class="nav-icon">❀</span>Broadleaf species</span
-            ><span>72</span>
-          </button>
-        </div>
-      </nav>
+      <nav aria-label="Catalogue sections" id="theme-nav"></nav>
       <div class="resources">
-        <p class="eyebrow">Documentation &amp; links</p>
-        <a
-          href="https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/README.md"
-          target="_blank"
-          rel="noopener"
+        <p class="eyebrow">Documentation</p>
+        <a href="https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/README.md" target="_blank" rel="noopener"
           >Dataset README <span>↗</span></a
-        ><a
-          href="https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&amp;show_hidden=false&amp;folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5"
-          target="_blank"
-          rel="noopener"
-          >IIASA Accelerator <span>↗</span></a
-        ><a
-          href="https://github.com/iiasa/ForestNavigator_D3.5"
-          target="_blank"
-          rel="noopener"
-          >GitHub Repository <span>↗</span></a
-        ><a
-          href="https://github.com/andrenakhavali/ForestNavigator_D3.5"
-          target="_blank"
-          rel="noopener"
-          >Upstream Source <span>↗</span></a
-        ><a
-          href="https://github.com/andrenakhavali/Adapt4Model"
-          target="_blank"
-          rel="noopener"
-          >Adapt4Model Repo <span>↗</span></a
+        ><a href="https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&amp;show_hidden=false&amp;folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5" target="_blank" rel="noopener"
+          >Accelerator folder <span>↗</span></a
         >
       </div>
       <div class="sidebar-bottom">
-        <span class="edition">D3.5 · 2026</span>
-        <p>Horizon Europe · GA 101056875</p>
+        <span class="edition">D3.5</span>
+        <p>ForestNavigator · WP3</p>
         <div class="side-rule"></div>
         <a href="https://www.forestnavigator.eu/"
-          >About ForestNavigator <span>↗</span></a
+          >About the project <span>↗</span></a
         ><span class="side-caption">European forests. In focus.</span>
       </div>
     </aside>
     <main id="main">
       <header class="topbar">
-        <div>FILE CATALOGUE <span>/</span> WP3 · D3.5</div>
-        <nav class="topbar-links" aria-label="Page links">
-          <a href="#citation">Citation</a
-          ><a
-            href="https://github.com/iiasa/ForestNavigator_D3.5"
-            target="_blank"
-            rel="noopener"
-            >View on GitHub <span>↗</span></a
-          >
-        </nav>
+        <div>DATA EXPLORER <span>/</span> WP3 · D3.5</div>
+        <a href="https://github.com/iiasa/ForestNavigator_D3.5" target="_blank" rel="noopener"
+          >GitHub repository <span>↗</span></a
+        >
       </header>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
@@ -172,13 +64,8 @@
             <span class="dot"></span> FORESTNAVIGATOR / DELIVERABLE D3.5
           </p>
           <h1 id="page-title">
-            Mitigation potential of<br /><em>European forests.</em>
+            Mitigation potential of<br /><em>Europe’s forests.</em>
           </h1>
-          <p class="hero-subtitle">
-            Result tables and 144 calibrated G4M growth parameter sets
-            quantifying adaptive forest management across 18 EU Member States
-            and Norway.
-          </p>
         </div>
         <svg
           class="tree-rings"
@@ -223,46 +110,35 @@
           <circle cx="207" cy="170" r="4" fill="currentColor" />
         </svg>
         <div class="hero-index" aria-hidden="true">
-          RESULT TABLES &amp; G4M CALIBRATION<br />300 CSV FILES · 12 SPECIES
+          DELIVERABLE D3.5<br />12 TABLES · 144 G4M SETS
         </div>
       </section>
       <section class="collection-stats" aria-label="Collection overview">
-        <div>
-          <strong>300</strong><span>CSV files · 12 tables &amp; 288 G4M</span>
-        </div>
-        <div>
-          <strong>144</strong><span>Calibrated G4M sets · 142 accepted</span>
-        </div>
-        <div>
-          <strong>19</strong><span>European countries · 18 EU + Norway</span>
-        </div>
-        <div>
-          <strong>4</strong><span>Climates · Ref., +2, +3, +4 °C</span>
-        </div>
+        <div><strong>300</strong><span>CSV files</span></div>
+        <div><strong>12</strong><span>Result tables</span></div>
+        <div><strong>144</strong><span>G4M parameter sets</span></div>
+        <div><strong>19</strong><span>European countries</span></div>
       </section>
       <section class="catalog" aria-labelledby="catalog-title">
         <div class="catalog-heading">
           <h2 id="catalog-title">Explore the archive</h2>
-          <span class="source-label">HORIZON EUROPE · GA 101056875</span>
+          <span class="source-label">OPEN DATA · CSV</span>
         </div>
         <fieldset class="version-switch" id="collection-switch">
           <legend>Collection</legend>
           <label class="segment"
             ><input type="radio" name="collection" value="tables" checked /><span
               class="segment-card"
-              ><strong>Result Tables</strong
-              ><small
-                >12 CSV files · Report tables 05–21 · 4 scientific themes</small
-              ></span
+              ><strong>Result tables</strong
+              ><small>12 CSV files · Report tables 05–21</small></span
             ></label
           >
           <label class="segment"
             ><input type="radio" name="collection" value="params" /><span
               class="segment-card"
-              ><strong>G4M Parameter Sets</strong
+              ><strong>G4M parameter sets</strong
               ><small
-                >288 CSV files · 144 sets · 12 species × 3 regimes × 4
-                climates</small
+                >288 CSV files · 12 species · 3 regimes × 4 climates</small
               ></span
             ></label
           >
@@ -281,133 +157,16 @@
             ><input
               type="search"
               id="search"
-              placeholder="Search tables, columns, species or climates…"
+              placeholder="Search tables, columns or species…"
               aria-label="Search the catalogue"
           /></label>
           <fieldset class="sort" id="sort-group"></fieldset>
-        </div>
-        <div class="param-filters" id="param-filters" hidden>
-          <div class="filter-group">
-            <label class="filter-label" for="filter-species">Species</label>
-            <select id="filter-species"></select>
-          </div>
-          <div class="filter-group" role="group" aria-labelledby="fl-mgmt">
-            <span class="filter-label" id="fl-mgmt">Management</span>
-            <div class="filter-pills" data-filter="mgmt">
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="all"
-                aria-pressed="true"
-              >
-                All
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="noman"
-                aria-pressed="false"
-              >
-                No management
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="bau"
-                aria-pressed="false"
-              >
-                BAU
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="am"
-                aria-pressed="false"
-              >
-                Adaptive management
-              </button>
-            </div>
-          </div>
-          <div class="filter-group" role="group" aria-labelledby="fl-climate">
-            <span class="filter-label" id="fl-climate">Climate</span>
-            <div class="filter-pills" data-filter="climate">
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="all"
-                aria-pressed="true"
-              >
-                All
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="detrended"
-                aria-pressed="false"
-              >
-                Reference
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="gwl2"
-                aria-pressed="false"
-              >
-                +2 °C
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="gwl3"
-                aria-pressed="false"
-              >
-                +3 °C
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="gwl4"
-                aria-pressed="false"
-              >
-                +4 °C
-              </button>
-            </div>
-          </div>
-          <div class="filter-group" role="group" aria-labelledby="fl-accepted">
-            <span class="filter-label" id="fl-accepted">Acceptance</span>
-            <div class="filter-pills" data-filter="accepted">
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="all"
-                aria-pressed="true"
-              >
-                All (144)
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="Yes"
-                aria-pressed="false"
-              >
-                Accepted (142)
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                data-value="No"
-                aria-pressed="false"
-              >
-                Flagged (2)
-              </button>
-            </div>
-          </div>
         </div>
         <div class="results-meta">
           <span id="result-count" role="status" aria-live="polite"
             >12 of 12 result tables</span
           ><span
-            >Select an item to preview CSV &amp; download
+            >Select an item to view details
             <span aria-hidden="true">↘</span></span
           >
         </div>
@@ -422,16 +181,9 @@
         <noscript
           ><p>
             Enable JavaScript to browse the catalogue. You can also read the
-            <a
-              href="https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/README.md"
-              target="_blank"
-              rel="noopener"
-              >README</a
-            >
+            <a href="https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/README.md" target="_blank" rel="noopener">README</a>
             or open the
-            <a href="https://github.com/iiasa/ForestNavigator_D3.5"
-              >GitHub repository</a
-            >.
+            <a href="https://github.com/iiasa/ForestNavigator_D3.5">GitHub repository</a>.
           </p></noscript
         >
       </section>
@@ -479,92 +231,31 @@
               placeholder="Filter rows…"
               aria-label="Filter table rows"
           /></label>
-          <div
-            class="filter-pills"
-            id="modal-status-filters"
-            role="group"
-            aria-label="Fitting status"
-            hidden
-          >
-            <button
-              type="button"
-              class="filter-pill"
-              data-status="all"
-              aria-pressed="true"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              class="filter-pill"
-              data-status="Fitted"
-              aria-pressed="false"
-            >
-              Fitted
-            </button>
-            <button
-              type="button"
-              class="filter-pill"
-              data-status="Fixed"
-              aria-pressed="false"
-            >
-              Fixed
-            </button>
-            <button
-              type="button"
-              class="filter-pill"
-              data-status="Updated"
-              aria-pressed="false"
-            >
-              Updated
-            </button>
-          </div>
           <span class="modal-count" id="modal-count" role="status"></span>
         </div>
         <div class="modal-table-wrap" id="modal-table-wrap" tabindex="0"></div>
       </dialog>
-      <footer id="citation">
-        <div class="footer-citation">
-          <span class="footer-heading"
-            >Forest Navigator <span class="footer-divider">/</span> Citation</span
-          >
-          <p id="citation-text">
-            Nakhavali, A., Lexer, M., Di Fulvio, F., Lessa Derci Augustynczik,
-            A., Havlík, P., Minunno, F., Carter, S., Dalmonech, D., Collalti,
-            A., Vangi, E., Hochhauer, C. and Pucher, C. (2026) D3.5 Spatially
-            explicit mitigation potential from afforestation, restoration, and
-            management in the EU. ForestNavigator Deliverable D3.5, grant
-            agreement 101056875.
-          </p>
-          <button type="button" id="copy-citation" class="copy-citation">
-            Copy citation
-          </button>
-        </div>
-        <div class="footer-ack">
-          <p>
-            This work received funding from the European Union’s Horizon Europe
-            research and innovation programme under grant agreement No 101056875
-            (ForestNavigator,
-            <a href="https://doi.org/10.3030/101056875"
-              >https://doi.org/10.3030/101056875</a
-            >).
-          </p>
-          <nav aria-label="Project links">
-            <a
-              href="https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&amp;show_hidden=false&amp;folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5"
-              target="_blank"
-              rel="noopener"
-              >IIASA Accelerator ↗</a
-            ><span class="footer-divider">/</span
-            ><a
-              href="https://github.com/iiasa/ForestNavigator_D3.5"
-              target="_blank"
-              rel="noopener"
-              >GitHub repository ↗</a
-            ><span class="footer-divider">/</span
-            ><a href="https://www.forestnavigator.eu/">ForestNavigator website ↗</a>
-          </nav>
-        </div>
+      <footer>
+        <span
+          >Forest Navigator <span class="footer-divider">/</span> EC
+          Deliverable D3.5</span
+        >
+        <nav aria-label="Documentation">
+          <a href="https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/README.md" target="_blank" rel="noopener">README ↗</a
+          ><span class="footer-divider">/</span
+          ><a href="https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&amp;show_hidden=false&amp;folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5" target="_blank" rel="noopener">Accelerator ↗</a
+          ><span class="footer-divider">/</span
+          ><a href="https://github.com/iiasa/ForestNavigator_D3.5" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+        <span
+          >Horizon Europe GA 101056875 ·
+          <a
+            href="https://github.com/andrenakhavali/Adapt4Model"
+            target="_blank"
+            rel="noopener"
+            >Adapt4Model ↗</a
+          ></span
+        >
       </footer>
     </main>
   </body>
