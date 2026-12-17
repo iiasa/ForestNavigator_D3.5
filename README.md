@@ -1,5 +1,8 @@
 # ForestNavigator D3.5 results
 
+> **Interactive File Catalogue:** Browse, filter, preview, and download all 12 result tables and 144 calibrated G4M parameter sets at [https://iiasa.github.io/ForestNavigator_D3.5/](https://iiasa.github.io/ForestNavigator_D3.5/).
+> **IIASA Accelerator Archive:** Data files are also mirrored in the [ForestNavigator Accelerator project space](https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&show_hidden=false&folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5).
+
 Results of ForestNavigator Deliverable D3.5 "Spatially explicit mitigation potential from afforestation, restoration, and management in the EU" (Horizon Europe, grant agreement 101056875).
 
 D3.5 quantifies the carbon effect of the adaptive forest management (AM) options of the Adapt4Model database in 18 EU Member States and Norway. PICUS, 3D-CMCC-FEM and PREBAS simulated up to four AM options and business as usual management (BAU) on the same stands, under a detrended reference climate and at +2, +3 and +4 °C. Two routes scale the stand results to the national level. Route 1 scales the stand level difference to the mapped area of the forest types. Route 2 calibrates 144 growth parameter sets of the Global Forest Model (G4M) for 12 tree species, three management regimes and four climates, and compares paired AM and BAU runs of G4M.
