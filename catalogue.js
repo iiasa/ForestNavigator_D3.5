@@ -11,14 +11,19 @@
 //   is opened and supplies the estimation, fit scores and acceptance of the
 //   selected (management, climate) set.
 
-const REPO_URL = "https://github.com/iiasa/ForestNavigator_D3.5";
-const BLOB_URL = `${REPO_URL}/blob/main/`;
 const ACCELERATOR_BASE =
   "https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/";
+const ACCELERATOR_EXPLORER_BASE =
+  "https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&show_hidden=false&folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5";
 const TABLE19_PATH = "tables/table19_calibration_all_parameter_sets.csv";
 
 function fileUrl(path) {
   return `${ACCELERATOR_BASE}${path}`;
+}
+
+function acceleratorFolderUrl(path) {
+  const dir = path.includes("/") ? `/${path.slice(0, path.lastIndexOf("/"))}` : "";
+  return `${ACCELERATOR_EXPLORER_BASE}${dir}`;
 }
 const COEFFICIENTS_DIR = "g4m_parameter_sets/coefficients/";
 const MAI_DIR = "g4m_parameter_sets/mai_class_levels/";
@@ -798,8 +803,12 @@ function previewButton(label, path, title) {
   return `<button type="button" class="link-btn" data-modal-path="${escapeHtml(path)}" data-modal-title="${escapeHtml(title)}">${escapeHtml(label)} <span aria-hidden="true">⤢</span></button>`;
 }
 
-function githubLink(path, label = "View on GitHub") {
-  return `<a href="${escapeHtml(BLOB_URL + path)}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a>`;
+function acceleratorFolderLink(path, label = "View in Accelerator") {
+  return `<a href="${escapeHtml(acceleratorFolderUrl(path))}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a>`;
+}
+
+function acceleratorFileLink(path, label) {
+  return `<a href="${escapeHtml(fileUrl(path))}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a>`;
 }
 
 function linkRow(...links) {
@@ -851,7 +860,7 @@ function renderTableDetail(table) {
       <div class="detail-actions">
         <a class="download-button" href="${escapeHtml(fileUrl(table.path))}" aria-label="Download ${escapeHtml(table.file)}">Download CSV <span aria-hidden="true">↓</span></a>
       </div>
-      ${linkRow(previewButton("Preview table", table.path, tableTitle(table)), githubLink(table.path))}
+      ${linkRow(previewButton("Preview table", table.path, tableTitle(table)), acceleratorFolderLink(table.path, "View in Accelerator"))}
     </div>`;
 }
 
@@ -906,8 +915,8 @@ function renderSetSlots(set) {
     )}
     ${detailsBlock(
       "Files & definitions",
-      `<p><code>${escapeHtml(set.coefficientsPath)}</code><br />${githubLink(set.coefficientsPath, "Coefficients on GitHub")}</p>
-       <p><code>${escapeHtml(set.maiPath)}</code><br />${githubLink(set.maiPath, "MAI classes on GitHub")}</p>
+      `<p><code>${escapeHtml(set.coefficientsPath)}</code><br />${acceleratorFileLink(set.coefficientsPath, "Coefficients on Accelerator")}</p>
+       <p><code>${escapeHtml(set.maiPath)}</code><br />${acceleratorFileLink(set.maiPath, "MAI classes on Accelerator")}</p>
        <p>The coefficients file gives the 56 coefficients of the G4M growth functions. <code>Value</code> is the calibrated value and <code>Default_Value</code> the value of the original G4M. <code>Fitting_Status</code> tells whether a coefficient was fitted, kept fixed or updated.</p>
        <p>The MAI file gives the mean annual increment of the five productivity classes, Very Low to Very High, in t C ha⁻¹ yr⁻¹, t dry matter ha⁻¹ yr⁻¹ and m³ ha⁻¹ yr⁻¹.</p>`,
     )}`;
