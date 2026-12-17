@@ -559,6 +559,11 @@ const themeNav = document.querySelector("#theme-nav");
 const collectionSwitch = document.querySelector("#collection-switch");
 const sortGroup = document.querySelector("#sort-group");
 const resultCount = document.querySelector("#result-count");
+const batchDownload = document.querySelector("#batch-download");
+const batchSelectToggle = document.querySelector("#batch-select-toggle");
+const batchClear = document.querySelector("#batch-clear");
+const batchError = document.querySelector("#batch-error");
+const archiveDownload = document.querySelector("#archive-download");
 
 const SORTS = {
   tables: [
@@ -580,6 +585,8 @@ const state = {
   climate: "detrended",
   sorts: { tables: "number", params: "name" },
   selected: { tables: TABLES[0].id, params: SPECIES[0].id },
+  picked: { tables: new Set(), params: new Set() },
+  selecting: false,
 };
 let detailRequestId = 0;
 let renderedDetailKey = null;
@@ -718,9 +725,17 @@ function renderChrome() {
 // List
 // ---------------------------------------------------------------------------
 
+// Checkbox shown only in Select mode, at the left edge of a card.
+function batchCheck(id, label) {
+  if (!state.selecting) return "";
+  const checked = state.picked[state.collection].has(id);
+  return `<label class="batch-check"><input type="checkbox" data-pick="${escapeHtml(id)}" ${checked ? "checked" : ""} aria-label="Select ${escapeHtml(label)}" /></label>`;
+}
+
 function tableCard(table, selected) {
   return `
     <div class="dataset ${selected ? "selected" : ""}">
+      ${batchCheck(table.id, tableTitle(table))}
       <button class="dataset-select" data-key="${escapeHtml(table.id)}" aria-pressed="${selected}" aria-controls="detail-panel">
         <span class="file-icon" aria-hidden="true">.csv</span>
         <span class="file-copy">
@@ -734,18 +749,18 @@ function tableCard(table, selected) {
 }
 
 function speciesCard(species, selected) {
-  const set = currentSet(species);
   return `
     <div class="dataset ${selected ? "selected" : ""}">
+      ${batchCheck(species.id, species.latin)}
       <button class="dataset-select" data-key="${escapeHtml(species.id)}" aria-pressed="${selected}" aria-controls="detail-panel">
-        <span class="file-icon" aria-hidden="true">.csv</span>
+        <span class="file-icon file-icon--bundle" aria-hidden="true">.csv</span>
         <span class="file-copy">
           <span class="file-title"><em>${escapeHtml(species.latin)}</em> · ${escapeHtml(species.common)}</span>
-          <span class="file-description">${escapeHtml(species.group)} · 3 regimes × 4 climates</span>
-          <span class="file-tags"><span>12 parameter sets</span><span>24 CSVs</span></span>
+          <span class="file-description">${escapeHtml(species.group)} · 3 management regimes × 4 climates</span>
+          <span class="file-tags"><span>12 coefficients CSVs</span><span>12 MAI class CSVs</span></span>
         </span>
       </button>
-      <a class="row-download" data-species="${escapeHtml(species.id)}" href="${escapeHtml(fileUrl(set.coefficientsPath))}" aria-label="Download the coefficients CSV of ${escapeHtml(species.latin)}" title="Download coefficients CSV">↓</a>
+      <button type="button" class="row-download" data-species-zip="${escapeHtml(species.id)}" aria-label="Download all 24 CSVs for ${escapeHtml(species.latin)} (.zip)" title="Download all 24 CSVs (.zip)">↓</button>
     </div>`;
 }
 
@@ -759,6 +774,7 @@ function render() {
   const items = isParams ? visibleSpecies() : visibleTables();
   const total = isParams ? SPECIES.length : TABLES.length;
   resultCount.textContent = `${items.length} of ${total} ${isParams ? "species" : "result tables"}`;
+  renderBatchBar();
 
   if (!items.length) {
     list.innerHTML = emptyState();
@@ -876,9 +892,9 @@ function optionsHtml(options, selectedId) {
 function renderSpeciesDetail(species) {
   panel.innerHTML = `
     <div class="detail-top">
-      <div class="detail-label"><span>G4M parameter set · ${escapeHtml(species.group)}</span><span class="format">2 CSVs</span></div>
+      <div class="detail-label"><span>G4M species bundle · ${escapeHtml(species.group)}</span><span class="format">24 CSVs</span></div>
       <h3>${escapeHtml(species.latin)}</h3>
-      <p class="detail-subtitle">${escapeHtml(species.common)} · 12 calibrated sets</p>
+      <p class="detail-subtitle">${escapeHtml(species.common)} · 12 regime × climate combinations (2 CSVs each)</p>
     </div>
     <div class="detail-body">
       <div class="set-picker">
@@ -922,12 +938,13 @@ function renderSetSlots(set) {
     )}`;
   panel.querySelector("#set-actions").innerHTML = `
     <div class="detail-actions">
-      <a class="download-button" href="${escapeHtml(fileUrl(set.coefficientsPath))}">Download 56 coefficients CSV <span aria-hidden="true">↓</span></a>
+      <a class="download-button" href="${escapeHtml(fileUrl(set.coefficientsPath))}">Download coefficients CSV <span aria-hidden="true">↓</span></a>
       <a class="detail-btn" href="${escapeHtml(fileUrl(set.maiPath))}">Download MAI class levels CSV <span aria-hidden="true">↓</span></a>
     </div>
     ${linkRow(
       previewButton("Preview coefficients", set.coefficientsPath, `${set.species.latin} · ${set.management.label} · ${set.climate.label} — coefficients`),
       previewButton("Preview MAI classes", set.maiPath, `${set.species.latin} · ${set.management.label} · ${set.climate.label} — MAI classes`),
+      `<button type="button" class="link-btn" data-species-zip="${escapeHtml(set.species.id)}">Download all 24 CSVs (.zip) ↓</button>`,
     )}`;
   showSetMetrics(set, requestId);
 }
@@ -994,10 +1011,6 @@ panel.addEventListener("change", (event) => {
   state.climate = panel.querySelector("#pick-climate").value;
   renderedDetailKey = detailKey();
   renderSetSlots(currentSet(selectedSpecies()));
-  for (const link of list.querySelectorAll("[data-species]")) {
-    const species = SPECIES.find((item) => item.id === link.dataset.species);
-    link.setAttribute("href", fileUrl(currentSet(species).coefficientsPath));
-  }
   syncHash();
 });
 
@@ -1107,7 +1120,223 @@ panel.addEventListener("click", (event) => {
   if (preview) openModal(preview.dataset.modalPath, preview.dataset.modalTitle);
   const copy = event.target.closest("[data-copy-citation]");
   if (copy) copyCitation(copy);
+  const zip = event.target.closest("[data-species-zip]");
+  if (zip) downloadSpeciesZip(zip);
 });
+
+// ---------------------------------------------------------------------------
+// Batch ZIP downloads: files are fetched from Accelerator and zipped in the browser
+// ---------------------------------------------------------------------------
+
+const CRC_TABLE = new Uint32Array(256).map((_, n) => {
+  let c = n;
+  for (let bit = 0; bit < 8; bit++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+
+function crc32(data) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < data.length; i++) crc = CRC_TABLE[(crc ^ data[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+// PKZIP 2.0 archive with every entry stored (method 0) and UTF-8 names.
+// entries: [{ path: string, data: Uint8Array }]
+function buildZip(entries) {
+  const encoder = new TextEncoder();
+  const now = new Date();
+  const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  const files = entries.map(({ path, data }) => ({
+    name: encoder.encode(path),
+    data,
+    crc: crc32(data),
+  }));
+
+  const localSize = files.reduce((sum, file) => sum + 30 + file.name.length + file.data.length, 0);
+  const centralSize = files.reduce((sum, file) => sum + 46 + file.name.length, 0);
+  const out = new Uint8Array(localSize + centralSize + 22);
+  const view = new DataView(out.buffer);
+
+  let offset = 0;
+  for (const file of files) {
+    file.offset = offset;
+    view.setUint32(offset, 0x04034b50, true);
+    view.setUint16(offset + 4, 20, true); // version needed
+    view.setUint16(offset + 6, 0x0800, true); // UTF-8 file names
+    view.setUint16(offset + 8, 0, true); // method: store
+    view.setUint16(offset + 10, dosTime, true);
+    view.setUint16(offset + 12, dosDate, true);
+    view.setUint32(offset + 14, file.crc, true);
+    view.setUint32(offset + 18, file.data.length, true); // compressed size
+    view.setUint32(offset + 22, file.data.length, true); // uncompressed size
+    view.setUint16(offset + 26, file.name.length, true);
+    view.setUint16(offset + 28, 0, true); // extra field length
+    out.set(file.name, offset + 30);
+    out.set(file.data, offset + 30 + file.name.length);
+    offset += 30 + file.name.length + file.data.length;
+  }
+
+  const centralOffset = offset;
+  for (const file of files) {
+    view.setUint32(offset, 0x02014b50, true);
+    view.setUint16(offset + 4, 20, true); // version made by
+    view.setUint16(offset + 6, 20, true); // version needed
+    view.setUint16(offset + 8, 0x0800, true);
+    view.setUint16(offset + 10, 0, true);
+    view.setUint16(offset + 12, dosTime, true);
+    view.setUint16(offset + 14, dosDate, true);
+    view.setUint32(offset + 16, file.crc, true);
+    view.setUint32(offset + 20, file.data.length, true);
+    view.setUint32(offset + 24, file.data.length, true);
+    view.setUint16(offset + 28, file.name.length, true);
+    view.setUint16(offset + 30, 0, true); // extra field length
+    view.setUint16(offset + 32, 0, true); // comment length
+    view.setUint16(offset + 34, 0, true); // disk number start
+    view.setUint16(offset + 36, 0, true); // internal attributes
+    view.setUint32(offset + 38, 0, true); // external attributes
+    view.setUint32(offset + 42, file.offset, true);
+    out.set(file.name, offset + 46);
+    offset += 46 + file.name.length;
+  }
+
+  view.setUint32(offset, 0x06054b50, true);
+  view.setUint16(offset + 4, 0, true); // this disk
+  view.setUint16(offset + 6, 0, true); // disk with the central directory
+  view.setUint16(offset + 8, files.length, true);
+  view.setUint16(offset + 10, files.length, true);
+  view.setUint32(offset + 12, offset - centralOffset, true);
+  view.setUint32(offset + 16, centralOffset, true);
+  view.setUint16(offset + 20, 0, true); // comment length
+
+  return new Blob([out], { type: "application/zip" });
+}
+
+const BATCH_CONCURRENCY = 8;
+
+async function downloadBatch(paths, zipName, button) {
+  const compact = button.classList.contains("row-download");
+  const label = button.innerHTML;
+  const show = (text) => {
+    button.textContent = text;
+  };
+  const progress = (done) => show(compact ? `${done}/${paths.length}` : `Fetching ${done}/${paths.length}…`);
+
+  batchError.hidden = true;
+  batchError.innerHTML = "";
+  button.disabled = true;
+  button.dataset.busy = "true";
+  button.classList.toggle("row-download--busy", compact);
+  progress(0);
+
+  let next = 0;
+  let done = 0;
+  let aborted = false;
+  const entries = new Array(paths.length);
+  async function worker() {
+    while (!aborted && next < paths.length) {
+      const index = next++;
+      const url = fileUrl(paths[index]);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
+      const data = new Uint8Array(await res.arrayBuffer());
+      if (aborted) return; // another request failed; the button is already restored
+      entries[index] = { path: paths[index], data };
+      progress(++done);
+    }
+  }
+
+  try {
+    await Promise.all(Array.from({ length: Math.min(BATCH_CONCURRENCY, paths.length) }, worker));
+    show(compact ? "…" : "Building ZIP…");
+    const url = URL.createObjectURL(buildZip(entries));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = zipName;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    aborted = true;
+    batchError.innerHTML = errorNotice(error);
+    batchError.hidden = false;
+  } finally {
+    button.innerHTML = label;
+    button.classList.remove("row-download--busy");
+    delete button.dataset.busy;
+    button.disabled = false;
+  }
+}
+
+function speciesPaths(species) {
+  return MANAGEMENTS.flatMap((management) =>
+    CLIMATES.flatMap((climate) => {
+      const set = paramSet(species, management, climate);
+      return [set.coefficientsPath, set.maiPath];
+    }),
+  );
+}
+
+function downloadSpeciesZip(button) {
+  const species = SPECIES.find((item) => item.id === button.dataset.speciesZip);
+  return downloadBatch(speciesPaths(species), `ForestNavigator_D3.5_${species.slug}.zip`, button);
+}
+
+// Items covered by the batch button: the checked ones in Select mode, otherwise
+// everything the active filter and search show.
+function batchItems() {
+  const isParams = state.collection === "params";
+  if (!state.selecting) return isParams ? visibleSpecies() : visibleTables();
+  const picked = state.picked[state.collection];
+  return (isParams ? SPECIES : TABLES).filter((item) => picked.has(item.id));
+}
+
+function renderBatchBar() {
+  const isParams = state.collection === "params";
+  const count = batchItems().length;
+  const picked = state.picked[state.collection];
+  if (!batchDownload.dataset.busy) {
+    batchDownload.textContent = isParams
+      ? state.selecting
+        ? `Download ${count} species · ${count * 24} CSVs (.zip) ↓`
+        : `Download ${count * 24} CSVs (.zip) ↓`
+      : `Download ${count} ${count === 1 ? "table" : "tables"} (.zip) ↓`;
+    batchDownload.disabled = count === 0;
+  }
+  batchSelectToggle.textContent = state.selecting ? "Done" : "Select";
+  batchSelectToggle.setAttribute("aria-pressed", state.selecting);
+  batchClear.hidden = !(state.selecting && picked.size > 0);
+}
+
+batchDownload.addEventListener("click", async () => {
+  const isParams = state.collection === "params";
+  const items = batchItems();
+  await downloadBatch(
+    isParams ? items.flatMap(speciesPaths) : items.map((table) => table.path),
+    isParams ? "ForestNavigator_D3.5_g4m_species.zip" : "ForestNavigator_D3.5_tables.zip",
+    batchDownload,
+  );
+  renderBatchBar();
+});
+
+batchSelectToggle.addEventListener("click", () => {
+  state.selecting = !state.selecting;
+  render();
+});
+
+batchClear.addEventListener("click", () => {
+  state.picked[state.collection].clear();
+  render();
+});
+
+archiveDownload.addEventListener("click", () =>
+  downloadBatch(
+    ["README.md", ...TABLES.map((table) => table.path), ...SPECIES.flatMap(speciesPaths)],
+    "ForestNavigator_D3.5_all.zip",
+    archiveDownload,
+  ),
+);
 
 // ---------------------------------------------------------------------------
 // Hash deep links: #table=<file> and #set=<Species_slug>__<mgmt>__<climate>
@@ -1171,11 +1400,24 @@ search.addEventListener("input", () => {
   render();
 });
 
+list.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-pick]")) return;
+  const picked = state.picked[state.collection];
+  if (event.target.checked) picked.add(event.target.dataset.pick);
+  else picked.delete(event.target.dataset.pick);
+  renderBatchBar();
+});
+
 list.addEventListener("click", (event) => {
   if (event.target.closest("#reset")) {
     resetFilters();
     render();
     search.focus();
+    return;
+  }
+  const zip = event.target.closest("[data-species-zip]");
+  if (zip) {
+    downloadSpeciesZip(zip);
     return;
   }
   const button = event.target.closest("[data-key]");

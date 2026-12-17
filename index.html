@@ -40,7 +40,9 @@
           >Dataset README <span>↗</span></a
         ><a href="https://accelerator.iiasa.ac.at/projects/forest-navigator/file-explorer?created_by_user_id=all&amp;show_hidden=false&amp;folder=Model_outputs/Public_Outputs/ForestNavigator_D3.5" target="_blank" rel="noopener"
           >Accelerator folder <span>↗</span></a
-        >
+        ><button type="button" id="archive-download">
+          Download full archive (.zip) <span>↓</span>
+        </button>
       </div>
       <div class="sidebar-bottom">
         <span class="edition">D3.5</span>
@@ -138,7 +140,7 @@
               class="segment-card"
               ><strong>G4M parameter sets</strong
               ><small
-                >288 CSV files · 12 species · 3 regimes × 4 climates</small
+                >12 species · 144 coefficients + 144 MAI class CSVs</small
               ></span
             ></label
           >
@@ -165,11 +167,24 @@
         <div class="results-meta">
           <span id="result-count" role="status" aria-live="polite"
             >12 of 12 result tables</span
-          ><span
-            >Select an item to view details
-            <span aria-hidden="true">↘</span></span
-          >
+          ><div class="batch-bar">
+            <button type="button" id="batch-download" class="link-btn">
+              Download 12 tables (.zip) ↓
+            </button>
+            <button
+              type="button"
+              id="batch-select-toggle"
+              class="link-btn"
+              aria-pressed="false"
+            >
+              Select
+            </button>
+            <button type="button" id="batch-clear" class="link-btn" hidden>
+              Clear
+            </button>
+          </div>
         </div>
+        <div id="batch-error" class="batch-error" hidden></div>
         <div class="explorer">
           <div class="file-list" id="file-list" aria-label="Files"></div>
           <aside
