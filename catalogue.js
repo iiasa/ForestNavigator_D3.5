@@ -12,7 +12,13 @@
 
 const REPO_URL = "https://github.com/iiasa/ForestNavigator_D3.5";
 const BLOB_URL = `${REPO_URL}/blob/main/`;
+const ACCELERATOR_BASE =
+  "https://recon.iiasa.ac.at/forest-navigator/Model_outputs/Public_Outputs/ForestNavigator_D3.5/";
 const TABLE19_PATH = "tables/table19_calibration_all_parameter_sets.csv";
+
+function fileUrl(path) {
+  return `${ACCELERATOR_BASE}${path}`;
+}
 const COEFFICIENTS_DIR = "g4m_parameter_sets/coefficients/";
 const MAI_DIR = "g4m_parameter_sets/mai_class_levels/";
 const PREVIEW_ROWS = 8;
@@ -492,8 +498,9 @@ function parseCsv(text) {
 const csvCache = new Map();
 function loadCsv(path) {
   if (!csvCache.has(path)) {
-    const request = fetch(path).then(async (res) => {
-      if (!res.ok) throw new Error(`${path} returned HTTP ${res.status}`);
+    const url = fileUrl(path);
+    const request = fetch(url).then(async (res) => {
+      if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
       return parseCsv(await res.text());
     });
     request.catch(() => csvCache.delete(path));
@@ -735,7 +742,7 @@ function tableCard(table, selected) {
           <span class="file-tags"><span>${formatInt(table.rows)} rows</span><span>${table.cols} cols</span><span>${formatBytes(table.bytes)}</span></span>
         </span>
       </button>
-      <a class="row-download" href="${escapeHtml(table.path)}" download aria-label="Download ${escapeHtml(table.file)}" title="Download CSV">↓</a>
+      <a class="row-download" href="${escapeHtml(fileUrl(table.path))}" aria-label="Download ${escapeHtml(table.file)}" title="Download CSV">↓</a>
     </div>`;
 }
 
@@ -756,7 +763,7 @@ function paramCard(set, selected) {
           <span class="file-tags">${statusBadge(set)}<span>MAI fit ${set.maiFit.toFixed(2)}</span><span>Very High ${set.veryHighLevel.toFixed(2)}</span></span>
         </span>
       </button>
-      <a class="row-download" href="${escapeHtml(set.coefficientsPath)}" download aria-label="Download the 56 coefficients CSV of ${escapeHtml(set.slug)}" title="Download 56 coefficients CSV">↓</a>
+      <a class="row-download" href="${escapeHtml(fileUrl(set.coefficientsPath))}" aria-label="Download the 56 coefficients CSV of ${escapeHtml(set.slug)}" title="Download 56 coefficients CSV">↓</a>
     </div>`;
 }
 
@@ -874,7 +881,7 @@ async function renderTableDetail(table) {
       </dl>
       <div class="preview-block" id="preview-slot"><p class="notice">Loading preview…</p></div>
       <div class="detail-actions">
-        <a class="download-button" href="${escapeHtml(table.path)}" download aria-label="Download ${escapeHtml(table.file)}">Download CSV <span aria-hidden="true">↓</span></a>
+        <a class="download-button" href="${escapeHtml(fileUrl(table.path))}" aria-label="Download ${escapeHtml(table.file)}">Download CSV <span aria-hidden="true">↓</span></a>
         ${inspectButton(`Inspect full table (${formatInt(table.rows)} rows)`, table.path, title)}
         ${githubLink(table.path)}
       </div>
@@ -977,8 +984,8 @@ async function renderParamDetail(set) {
         <div id="coef-slot"><p class="notice">Loading coefficients…</p></div>
       </div>
       <div class="detail-actions">
-        <a class="download-button" href="${escapeHtml(set.coefficientsPath)}" download>Download 56 Coefficients CSV <span aria-hidden="true">↓</span></a>
-        <a class="detail-btn" href="${escapeHtml(set.maiPath)}" download>Download MAI Class Levels CSV <span aria-hidden="true">↓</span></a>
+        <a class="download-button" href="${escapeHtml(fileUrl(set.coefficientsPath))}">Download 56 Coefficients CSV <span aria-hidden="true">↓</span></a>
+        <a class="detail-btn" href="${escapeHtml(fileUrl(set.maiPath))}">Download MAI Class Levels CSV <span aria-hidden="true">↓</span></a>
         ${githubLink(set.coefficientsPath, "Coefficients on GitHub")}${githubLink(set.maiPath, "MAI class levels on GitHub")}
       </div>
       ${detailsBlock(
@@ -1028,7 +1035,7 @@ async function openModal(path, title) {
   document.querySelector("#modal-title").textContent = title;
   document.querySelector("#modal-path").textContent = path;
   document.querySelector("#modal-dims").textContent = `${formatInt(body.length)} rows × ${header.length} cols`;
-  document.querySelector("#modal-download").setAttribute("href", path);
+  document.querySelector("#modal-download").setAttribute("href", fileUrl(path));
   modalStatus.hidden = modalState.statusCol === -1;
   renderModalTable();
   modal.showModal();
